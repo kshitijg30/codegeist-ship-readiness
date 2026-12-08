@@ -59,9 +59,8 @@ resources:
     path: src/prompts
 
 app:
-  # `forge register` populates this id on first registration. Do not commit a real
-  # production app id into a template fork; run `forge register` against your own site.
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-REGISTER
+  # Run `forge register` once before the first deploy — it creates the app and
+  # writes the `id` here. (Left unset so register can populate it cleanly.)
   runtime:
     name: nodejs22.x
 

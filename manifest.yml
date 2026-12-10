@@ -19,12 +19,7 @@ modules:
       name: Assess ship readiness
       function: assessReadiness
       actionVerb: GET
-      description: >-
-        Given a Jira issue or epic key, returns the release blockers for it:
-        blocking issue links, unresolved child issues, open dependencies, flagged
-        items and current status, plus links to the Confluence pages involved.
-        Use this when the user asks what blocks a release, what is left, or
-        whether something is ready to ship.
+      description: "Given a Jira issue or epic key, returns release blockers: blocking links, unresolved children, flagged items, status and linked Confluence pages."
       inputs:
         issueKey:
           title: Issue or epic key
@@ -36,11 +31,7 @@ modules:
       name: Find decisions
       function: findDecisions
       actionVerb: GET
-      description: >-
-        Given a Jira issue or epic key, scans the issue and its linked Confluence
-        pages for recorded decisions and returns who decided what, when, and where
-        it was recorded. Use this when the user asks who decided something, what
-        was agreed, or where a decision was documented.
+      description: "Given a Jira issue or epic key, returns who decided what, when and where, from the issue comments and its linked Confluence pages."
       inputs:
         issueKey:
           title: Issue or epic key
@@ -59,10 +50,9 @@ resources:
     path: src/prompts
 
 app:
-  # Run `forge register` once before the first deploy — it creates the app and
-  # writes the `id` here. (Left unset so register can populate it cleanly.)
   runtime:
     name: nodejs22.x
+  id: ari:cloud:ecosystem::app/af89a7ea-397f-451a-b464-4743995b5ccb
 
 permissions:
   scopes:
@@ -70,6 +60,7 @@ permissions:
     - read:jira-work
     - read:jira-user
     - read:confluence-content.all
+    - read:page:confluence
     - read:confluence-space.summary
     # Teamwork Graph (per-object read scopes; broad read:graph:* scopes are retired)
     - read:graph:issue:jira

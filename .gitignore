@@ -1,4 +1,5 @@
 node_modules/
 .forge/
+.demo/
 *.log
 .DS_Store

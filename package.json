@@ -6,7 +6,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "demo": "tsc src/lib/analyze.ts --outDir .demo --module esnext --target es2022 --moduleResolution bundler --skipLibCheck && node scripts/demo.mjs"
   },
   "dependencies": {
     "@forge/api": "^5.1.0"
